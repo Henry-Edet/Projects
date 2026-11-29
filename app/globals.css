@@ -1,0 +1,161 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Logo strip marquee (CredentialsStrip) */
+:root {
+  --animate-marquee: marquee 40s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: var(--animate-marquee);
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* Core palette — near-black base, off-white ink, one accent */
+  --bg: #0a0a0a;
+  --bg-raised: #131311;
+  --ink: #faf9f5;
+  --ink-muted: #8f8f88;
+  --accent: #c8ff4d;
+  --border: rgba(250, 249, 245, 0.1);
+
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --color-card: var(--bg-raised);
+  --color-card-foreground: var(--ink);
+  --color-popover: var(--bg-raised);
+  --color-popover-foreground: var(--ink);
+  --color-primary: var(--accent);
+  --color-primary-foreground: #0a0a0a;
+  --color-secondary: var(--bg-raised);
+  --color-secondary-foreground: var(--ink);
+  --color-muted: var(--bg-raised);
+  --color-muted-foreground: var(--ink-muted);
+  --color-accent: var(--bg-raised);
+  --color-accent-foreground: var(--ink);
+  --color-destructive: #e5484d;
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--accent);
+
+  /* Spacing scale — 8 / 16 / 24 / 48 / 96 */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 48px;
+  --space-5: 96px;
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+.display {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+    outline-color: var(--color-ring);
+  }
+  ::selection {
+    background: var(--accent);
+    color: #0a0a0a;
+  }
+  a {
+    text-underline-offset: 3px;
+  }
+}
+
+.container-page {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: var(--space-2);
+}
+
+@media (min-width: 768px) {
+  .container-page {
+    padding-inline: var(--space-3);
+  }
+}
+
+/* Prose (Writing / MDX posts) */
+.prose {
+  max-width: 100% !important;
+  color: inherit !important;
+}
+
+.prose iframe,
+.prose video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+}
+
+.prose img {
+  max-width: 100% !important;
+  height: auto !important;
+  border-radius: var(--radius);
+}
+
+.blogger-content,
+.blogger-content * {
+  background: transparent !important;
+  color: inherit !important;
+}
+
+.blogger-content a {
+  color: #c8ff4d !important;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.blogger-content img {
+  height: auto;
+  max-width: 100%;
+  border-radius: 0.5rem;
+}
+
+/* Soft-but-firm deep teal surface. Re-scopes the muted/border tokens so
+   text stays readable on it. */
+.surface-teal {
+  background-color: #1e4b48;
+  color: var(--ink);
+  --ink-muted: #c3cec8;
+  --border: rgba(250, 249, 245, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
