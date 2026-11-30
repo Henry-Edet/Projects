@@ -20,7 +20,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Henry Edet",
   description: "Full-stack engineer building fast, human interfaces.",
-  metadataBase: new URL("https://yourdomain.com"),
+  metadataBase: new URL("https://henry-edet-portfolio.vercel.app/"),
 };
 
 export default function RootLayout({
