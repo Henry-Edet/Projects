@@ -1,3 +1,4 @@
+export const revalidate = 3600;
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
