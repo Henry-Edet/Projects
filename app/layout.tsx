@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Space_Grotesk as SpaceGrotesk, Inter } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
-// @ts-expect-error Next.js handles global CSS imports at runtime.
 import "./globals.css";
 import Navbar from "@/components/Nav";
 import Footer from "@/components/footer";
